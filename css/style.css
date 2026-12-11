@@ -71,8 +71,9 @@ h1, h2, h3, p { margin: 0; }
   border-top: 1px solid var(--vermelho); border-bottom: 1px solid var(--vermelho);
   font-family: var(--serif); font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
   font-size: clamp(1.25rem, 5.4vw, 1.5rem); line-height: 1.15; color: var(--vermelho);
-  width: 78%;
+  width: 88%;
 }
+.data-local { font-size: 1em; }
 .convite-texto { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.4; color: var(--vermelho); }
 .local { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin-top: 12px; color: var(--vinho); }
 .arco .botao { margin-top: 22px; }
@@ -102,6 +103,7 @@ h1, h2, h3, p { margin: 0; }
 .janela { margin: 0 auto; width: min(100%, 320px); border: 1.5px solid var(--vermelho); border-radius: 160px 160px 6px 6px; padding: 8px; }
 .janela img { border-radius: 152px 152px 2px 2px; }
 .frase-script { font-size: clamp(2.6rem, 11vw, 3.4rem); margin-top: 26px; }
+.botao.botao-novena { margin-top: 26px; letter-spacing: .06em; font-size: .76rem; padding-inline: 1.4em; max-width: 100%; }
 .frase { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.25rem; margin-top: 4px; color: var(--vinho); }
 
 /* ============ Botões ============ */
