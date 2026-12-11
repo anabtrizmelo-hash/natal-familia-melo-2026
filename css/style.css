@@ -72,9 +72,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .menu a.ativo { color: var(--vermelho); border-bottom-color: var(--vermelho); }
 .menu a:focus-visible { outline: 2px solid var(--vermelho); outline-offset: -4px; }
 @media (min-width: 600px) { .menu { gap: 18px; } }
-@media (max-width: 420px) {
-  .menu { gap: 0; padding: 0 4px; }
-  .menu a { padding: 15px 7px 13px; letter-spacing: .04em; font-size: .7rem; }
+@media (max-width: 440px) {
+  .menu { gap: 0; padding: 0 2px; }
+  .menu a { padding: 15px 6px 13px; letter-spacing: .02em; font-size: .68rem; }
+}
+@media (max-width: 350px) {
+  .menu a { padding: 15px 4px 13px; letter-spacing: 0; font-size: .62rem; }
 }
 
 /* ============ Convite ============ */
@@ -230,9 +233,11 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--ve
 
 /* ============ Vídeo ============ */
 #video .titulo-secao { font-size: clamp(3rem, 13vw, 4.4rem); margin-bottom: 10px; }
-.janela-video { display: grid; place-items: center; margin-top: 30px; width: min(100%, 220px); aspect-ratio: 1 / 1.1; background: var(--creme-claro); text-decoration: none; }
-.janela-video img { width: 62%; border-radius: 0; transition: transform .2s; }
-.janela-video:hover img { transform: scale(1.05); }
+.janela-video { position: relative; display: grid; place-items: center; margin-top: 30px; width: min(100%, 250px); aspect-ratio: 1 / 1.12; background: var(--creme-claro); text-decoration: none; }
+.janela-video .noel { width: 84%; border-radius: 0; margin-top: 10px; transition: transform .25s; }
+.janela-video:hover .noel { transform: rotate(-4deg) scale(1.04); }
+.janela-video .play { position: absolute; right: 14px; bottom: 14px; width: 64px; height: 64px; border-radius: 50%; background: var(--vermelho); color: var(--creme-claro); display: grid; place-items: center; border: 4px solid var(--creme-claro); outline: 1.5px solid var(--vermelho); }
+.janela-video .play svg { width: 30px; height: 30px; margin-left: 3px; }
 #video .frase { margin-top: 26px; }
 .botao-video { margin-top: 24px; }
 
