@@ -21,6 +21,26 @@
     setTimeout(() => $("#carregando").classList.add("sumir"), falta);
   }
 
+  // ---------------- Menu ----------------
+  (function menu() {
+    const nav = $("#menu");
+    if (!nav || !("IntersectionObserver" in window)) { if (nav) nav.classList.add("visivel"); return; }
+    const obsConvite = new IntersectionObserver(([e]) => nav.classList.toggle("visivel", !e.isIntersecting), { threshold: 0.05 });
+    obsConvite.observe($("#convite"));
+    const links = [...nav.querySelectorAll("a")];
+    const obsSecoes = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) obsSecoes.observe(s); });
+    ["como", "presepio"].forEach((id) => {
+      const s = document.getElementById(id);
+      if (s) new IntersectionObserver(([e]) => { if (e.isIntersecting) links.forEach((a) => a.classList.remove("ativo")); }, { rootMargin: "-45% 0px -50% 0px" }).observe(s);
+    });
+  })();
+
   // ---------------- Nomes ----------------
   const lista = $("#listaNomes");
   function addNome(valor, foco) {
