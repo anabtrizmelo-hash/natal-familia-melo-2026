@@ -1,0 +1,6 @@
+Fontes usadas (todas sob a SIL Open Font License 1.1, obtidas via Fontsource):
+- Pinyon Script — Nicole Fally
+- Fraunces — Undercase Type
+- Cormorant Garamond — Christian Thalmann
+- Jost — Indestructible Type
+https://openfontlicense.org

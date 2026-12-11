@@ -21,18 +21,6 @@
     setTimeout(() => $("#carregando").classList.add("sumir"), falta);
   }
 
-  // ---------------- Envelope ----------------
-  const convite = $("#convite");
-  function abrir(imediato) {
-    if (convite.classList.contains("aberto")) return;
-    convite.classList.add("aberto");
-    setTimeout(() => document.body.classList.remove("trancado"), imediato ? 0 : 1500);
-  }
-  $("#selo").addEventListener("click", () => abrir());
-  $("#palco").addEventListener("click", (e) => { if (!convite.classList.contains("aberto")) abrir(); });
-  document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !convite.classList.contains("aberto")) { e.preventDefault(); abrir(); } });
-  if (location.hash && location.hash !== "#") { abrir(true); }
-
   // ---------------- Nomes ----------------
   const lista = $("#listaNomes");
   function addNome(valor, foco) {

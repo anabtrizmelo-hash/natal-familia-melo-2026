@@ -2,176 +2,170 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natal da Família Melo · 2026</title>
+  <meta name="claude:search" content="Convite online de Natal de uma família, com listras de bengala doce vermelhas e creme, moldura em arco e letras cursivas. O convidado confirma presença, lista quem vai e escolhe pratos da ceia por categoria. Parecido com um convite de festa de fim de ano ou site de RSVP.">
   <meta name="description" content="Convite para o Natal da Família Melo: 24 de dezembro, às 20h, na casa da Tia Mércia.">
-  <meta name="theme-color" content="#1e0206">
+  <meta name="theme-color" content="#f5ece0">
   <meta property="og:title" content="Natal da Família Melo · 2026">
   <meta property="og:description" content="24 de dezembro, 20h, na casa da Tia Mércia. Confirme sua presença e escolha o seu prato!">
-  <meta property="og:image" content="assets/img/convite/selo.webp">
-  <link rel="icon" href="assets/img/adesivos/coracao.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/convite/carta.webp">
-  <link rel="preload" as="image" href="assets/img/convite/envelope-frente.webp">
+  <meta property="og:image" content="assets/img/adesivos/laco.webp">
+  <link rel="icon" href="assets/img/adesivos/bola.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pinyon-script-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="trancado">
+<body>
 
   <!-- Carregamento -->
   <div id="carregando" aria-live="polite">
-    <img src="assets/img/adesivos/coracao.webp" alt="" class="coracao">
+    <img src="assets/img/adesivos/laco.webp" alt="" class="laco-girando">
     <p>Preparando a ceia…</p>
   </div>
 
-  <!-- Convite: envelope -->
-  <header id="convite">
-    <div class="palco" id="palco">
-      <div class="verso"></div>
-      <div class="recorte">
-        <div class="carta" id="carta">
-          <div class="carta-texto">
-            <p class="script saudacao">Querida família,</p>
-            <p class="chamada">vocês estão convidados para o nosso</p>
-            <h1 class="palavra" aria-label="Natal">
-              <img src="assets/img/letras/N.webp" alt=""><img src="assets/img/letras/A.webp" alt=""><img src="assets/img/letras/T.webp" alt=""><img src="assets/img/letras/A.webp" alt=""><img src="assets/img/letras/L.webp" alt="">
-            </h1>
-            <p class="script familia">Família Melo · 2026</p>
-            <div class="enfeite" aria-hidden="true"></div>
-            <p class="quando">24 de dezembro · 20h</p>
-            <p class="onde">Casa da Tia Mércia</p>
-            <p class="brinco">Pode vir de chinelo, mas venha!</p>
-            <a href="#confirmar" class="botao botao-carta">Confirmar presença</a>
-          </div>
-        </div>
+  <!-- Convite -->
+  <header id="convite" class="listrado">
+    <div class="arco">
+      <img src="assets/img/adesivos/laco.webp" alt="" class="arco-laco">
+      <p class="script titulo-script">Natal</p>
+      <h1 class="caixa-alta familia">Família Melo</h1>
+      <div class="data">
+        <p>24 de dezembro</p>
+        <p>às 20h</p>
       </div>
-      <img src="assets/img/convite/envelope-frente.webp" alt="" class="frente">
-      <button class="selo" id="selo" aria-label="Abrir o convite">
-        <img src="assets/img/convite/selo.webp" alt="">
-      </button>
-      <p class="dica-abrir" id="dicaAbrir">Toque no selo para abrir</p>
+      <p class="convite-texto">Vamos celebrar juntos, com a mesa cheia<br>e o coração mais cheio ainda.</p>
+      <p class="local">Casa da Tia Mércia</p>
+      <a href="#confirmar" class="botao">Confirmar presença</a>
+      <img src="assets/img/desenhos/saco.svg" alt="" class="arco-saco">
     </div>
-    <a href="#presepio" class="rolar" id="rolar" aria-label="Ver mais">
-      <span>Role para ver mais</span>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </a>
   </header>
 
+  <div class="toldo" aria-hidden="true"></div>
+
   <main>
+    <!-- Como vai ser -->
+    <section id="como" class="secao">
+      <p class="sobretitulo">Vem aí uma noite de</p>
+      <h2 class="titulo-italico">ceia farta, gincanas<br>&amp; muito amor</h2>
+      <div class="cartoes">
+        <a class="cartao" href="#confirmar">
+          <img src="assets/img/desenhos/ceia.svg" alt="">
+          <p class="rotulo">A ceia</p>
+          <p>cada um leva um prato:<br>escolha o seu abaixo</p>
+        </a>
+        <div class="cartao">
+          <img src="assets/img/desenhos/tacas.svg" alt="">
+          <p class="rotulo">Bebidas</p>
+          <p>por conta de cada um:<br>traga a sua preferida</p>
+        </div>
+        <a class="cartao" href="#gincanas">
+          <img src="assets/img/desenhos/estrela.svg" alt="">
+          <p class="rotulo">Gincanas</p>
+          <p>vai ter disputa!<br>prepare-se</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="faixa" aria-hidden="true"></div>
+
     <!-- Presépio -->
-    <section id="presepio" class="faixa-presepio">
-      <figure>
+    <section id="presepio" class="secao">
+      <figure class="janela">
         <img src="assets/img/presepio.webp" alt="Presépio desenhado em giz de cera" loading="lazy">
       </figure>
-      <p class="frase">O motivo da festa é Ele.<br><em>E o melhor presente é estarmos juntos.</em></p>
+      <p class="script frase-script">O motivo da festa</p>
+      <p class="frase">é celebrar o nascimento de Jesus, juntos, em família.</p>
     </section>
+
+    <div class="faixa" aria-hidden="true"></div>
 
     <!-- Confirmação + pratos -->
-    <section id="confirmar" class="secao-vinho">
-      <div class="papel">
-        <h2 class="titulo">Responda a carta</h2>
-        <p class="sub">Confirme quem vem e escolha o que vai levar para a ceia.</p>
+    <section id="confirmar" class="secao">
+      <p class="script titulo-secao">Confirme</p>
+      <h2 class="caixa-alta subtitulo-secao">sua presença</h2>
 
-        <form id="form" novalidate>
-          <label class="campo">
-            <span>Seu nome</span>
-            <input type="text" id="responsavel" name="responsavel" autocomplete="name" maxlength="60" placeholder="Ex.: Tia Mércia" required>
-            <small>Já respondeu e quer mudar algo? Use o mesmo nome que da primeira vez.</small>
-          </label>
+      <div class="moldura">
+        <div class="moldura-dentro">
+          <form id="form" novalidate>
+            <label class="campo">
+              <span class="rotulo">Seu nome</span>
+              <input type="text" id="responsavel" name="responsavel" autocomplete="name" maxlength="60" placeholder="Ex.: Tia Mércia" required>
+              <small>Já respondeu e quer mudar algo? Use o mesmo nome que da primeira vez.</small>
+            </label>
 
-          <fieldset class="campo">
-            <legend>Você vai?</legend>
-            <div class="opcoes-vai">
-              <label class="pilula"><input type="radio" name="vai" value="sim"><span>Sim, eu vou!</span></label>
-              <label class="pilula"><input type="radio" name="vai" value="nao"><span>Não vou poder</span></label>
-            </div>
-          </fieldset>
-
-          <div id="blocoSim" hidden>
             <fieldset class="campo">
-              <legend>Quem vai? <small>(inclua você)</small></legend>
-              <ul id="listaNomes" class="lista-nomes"></ul>
-              <button type="button" class="botao-linha" id="addNome">+ Adicionar pessoa</button>
+              <legend class="rotulo">Você vai?</legend>
+              <div class="opcoes-vai">
+                <label class="pilula"><input type="radio" name="vai" value="sim"><span>Sim, eu vou!</span></label>
+                <label class="pilula"><input type="radio" name="vai" value="nao"><span>Não vou poder</span></label>
+              </div>
             </fieldset>
 
-            <fieldset class="campo pratos">
-              <legend>O que você vai levar?</legend>
-              <p class="ajuda">Pode escolher mais de um. O que outra pessoa já escolheu aparece riscado. Não achou o seu? Sugira um prato.</p>
-              <div id="pratos" class="grupos-pratos"><p class="ajuda">Carregando os pratos…</p></div>
-            </fieldset>
+            <div id="blocoSim" hidden>
+              <fieldset class="campo">
+                <legend class="rotulo">Quem vai? <small>inclua você</small></legend>
+                <ul id="listaNomes" class="lista-nomes"></ul>
+                <button type="button" class="botao-linha" id="addNome">+ Adicionar pessoa</button>
+              </fieldset>
+
+              <fieldset class="campo pratos">
+                <legend class="rotulo">O que você vai levar?</legend>
+                <p class="ajuda">Pode escolher mais de um. O que já tem dono aparece riscado. Não achou o seu? Sugira um prato.</p>
+                <div id="pratos" class="grupos-pratos"><p class="ajuda">Carregando os pratos…</p></div>
+              </fieldset>
+            </div>
+
+            <label class="campo">
+              <span class="rotulo">Recado para a família <small>opcional</small></span>
+              <textarea id="mensagem" rows="2" maxlength="300" placeholder="Um recado, uma alergia, um aviso…"></textarea>
+            </label>
+
+            <p id="aviso" class="aviso" role="alert" hidden></p>
+            <button type="submit" class="botao" id="enviar">Enviar resposta</button>
+          </form>
+
+          <div id="obrigado" class="obrigado" hidden>
+            <img src="assets/img/adesivos/bola.webp" alt="" width="54">
+            <p class="script" id="obrigadoTitulo">Oba!</p>
+            <p id="obrigadoTexto"></p>
+            <a class="botao-linha" id="linkAgenda" target="_blank" rel="noopener">Salvar na agenda</a>
+            <button type="button" class="botao-linha" id="editar">Mudar minha resposta</button>
           </div>
-
-          <label class="campo">
-            <span>Recado para a família <small>(opcional)</small></span>
-            <textarea id="mensagem" rows="2" maxlength="300" placeholder="Um recado, uma alergia, um aviso…"></textarea>
-          </label>
-
-          <p id="aviso" class="aviso" role="alert" hidden></p>
-          <button type="submit" class="botao" id="enviar">Enviar resposta</button>
-        </form>
-
-        <div id="obrigado" class="obrigado" hidden>
-          <img src="assets/img/adesivos/coracao.webp" alt="" width="70">
-          <h3 id="obrigadoTitulo">Resposta recebida!</h3>
-          <p id="obrigadoTexto"></p>
-          <a class="botao-linha" id="linkAgenda" target="_blank" rel="noopener">Salvar na agenda</a>
-          <button type="button" class="botao-linha" id="editar">Mudar minha resposta</button>
         </div>
       </div>
     </section>
 
-    <!-- Bebidas -->
-    <section id="bebidas" class="secao-bebidas">
-      <h2 class="titulo">Bebidas por conta de cada um</h2>
-      <div class="bebidas-fila" aria-hidden="true">
-        <img src="assets/img/adesivos/taca.webp" alt="" loading="lazy">
-        <img src="assets/img/brasil/cerveja.svg" alt="" loading="lazy">
-        <img src="assets/img/adesivos/martini.webp" alt="" loading="lazy">
-      </div>
-      <p>Champanhe, cerveja, vinho, guaraná ou suco: cada um traz a sua.<br>
-        <em>Dica de família brasileira: venha com o cooler cheio de gelo!</em></p>
-    </section>
+    <div class="faixa" aria-hidden="true"></div>
 
     <!-- Gincanas -->
-    <section id="gincanas" class="secao-gincanas">
-      <div class="gincanas-grade">
-        <img src="assets/img/noel-praia.webp" alt="Papai Noel descansando numa cadeira de praia" class="foto-noel" loading="lazy">
-        <div>
-          <h2 class="titulo">Gincanas</h2>
-          <p class="sub">Vai ter disputa, sim! Prepare-se.</p>
-          <ul id="listaGincanas" class="lista-gincanas">
-            <li class="em-breve">As gincanas serão reveladas em breve…</li>
-          </ul>
-        </div>
-      </div>
+    <section id="gincanas" class="secao">
+      <p class="script titulo-secao">Gincanas</p>
+      <h2 class="caixa-alta subtitulo-secao">da família</h2>
+      <ul id="listaGincanas" class="lista-gincanas">
+        <li class="em-breve">As gincanas serão reveladas em breve…</li>
+      </ul>
     </section>
 
-    <!-- Natal brasileiro + playlist -->
-    <section id="playlist" class="secao-brasil">
-      <p class="vertical">Natal à brasileira</p>
-      <div class="colagem" aria-hidden="true">
-        <img src="assets/img/adesivos/arvore.webp" alt="" class="c-arvore" loading="lazy">
-        <img src="assets/img/brasil/chinelo.svg" alt="" class="c-chinelo" loading="lazy">
-        <img src="assets/img/brasil/ventilador.svg" alt="" class="c-ventilador" loading="lazy">
-        <img src="assets/img/brasil/cadeira.svg" alt="" class="c-cadeira" loading="lazy">
-        <img src="assets/img/brasil/pave.svg" alt="" class="c-pave" loading="lazy">
-        <img src="assets/img/brasil/panetone.svg" alt="" class="c-panetone" loading="lazy">
-        <img src="assets/img/brasil/cerveja.svg" alt="" class="c-cerveja" loading="lazy">
-      </div>
-      <p class="pre">Nada como o</p>
-      <h2 class="titulo-grande">Natal<br><em>brasileiro</em></h2>
-      <p class="sub">A trilha sonora é nossa: coloque as suas músicas na playlist da família.</p>
+    <div class="faixa" aria-hidden="true"></div>
+
+    <!-- Playlist -->
+    <section id="playlist" class="secao">
+      <img src="assets/img/desenhos/musica.svg" alt="" class="icone-secao">
+      <p class="sobretitulo">A trilha sonora é nossa</p>
+      <h2 class="titulo-italico">coloque as suas músicas<br>na playlist da família</h2>
       <div class="spotify">
         <iframe title="Playlist de Natal da família no Spotify" src="https://open.spotify.com/embed/playlist/03GVidfsql1EoZJnb0gJHO?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
-      <a class="botao botao-spotify" href="https://open.spotify.com/playlist/03GVidfsql1EoZJnb0gJHO" target="_blank" rel="noopener">Abrir no Spotify e adicionar músicas</a>
+      <a class="botao" href="https://open.spotify.com/playlist/03GVidfsql1EoZJnb0gJHO" target="_blank" rel="noopener">Abrir no Spotify</a>
     </section>
   </main>
 
-  <footer>
-    <img src="assets/img/adesivos/bola.webp" alt="" width="40" loading="lazy">
-    <p>Feito com carinho para a Família Melo · Natal 2026</p>
+  <footer class="listrado">
+    <div class="rodape">
+      <img src="assets/img/desenhos/ramo.svg" alt="" width="120">
+      <p class="script">Feliz Natal</p>
+      <p class="caixa-alta">Família Melo · 2026</p>
+    </div>
   </footer>
 
   <div id="demo" class="demo" hidden>Modo de demonstração: as respostas ficam só neste aparelho até a planilha ser ligada.</div>
