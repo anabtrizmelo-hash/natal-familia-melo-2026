@@ -179,6 +179,7 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--ve
 .obrigado { text-align: center; display: grid; justify-items: center; gap: 12px; }
 .obrigado .script { font-size: 3.4rem; }
 .obrigado p { max-width: 460px; }
+.agenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 /* ============ Gincanas ============ */
 .lista-gincanas { list-style: none; padding: 0; margin: 30px auto 0; max-width: 560px; display: grid; }

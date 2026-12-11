@@ -4,12 +4,13 @@
 // o site funciona em "modo de demonstração" e guarda as respostas só no aparelho.
 window.NATAL_CONFIG = {
   scriptUrl: "https://script.google.com/macros/s/AKfycbxVgDl0VBWkxItdJgf1uapF5k0lIH5WmXlVjLnFah7A37_WWXiymWsVDON84RjO68mu6g/exec",
-  evento: {
-    titulo: "Natal da Família Melo",
-    inicio: "20261224T200000",
-    fim: "20261225T020000",
-    local: "Casa da Tia Mércia",
+  // Eventos para o botão "Salvar na agenda" (horário de Brasília).
+  // O horário do almoço é uma estimativa: ajuste se precisar.
+  eventos: {
+    jantar: { titulo: "Jantar de Natal · Família Melo", inicio: "20261224T200000", fim: "20261225T000000" },
+    almoco: { titulo: "Almoço de Natal · Família Melo", inicio: "20261225T120000", fim: "20261225T160000" },
   },
+  local: "Casa da Tia Mércia",
   // Brincadeiras mostradas no site. Se a aba "Gincanas" da planilha tiver
   // linhas preenchidas, o site usa a planilha no lugar desta lista.
   brincadeiras: [

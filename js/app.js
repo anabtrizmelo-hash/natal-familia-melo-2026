@@ -219,21 +219,38 @@
         (quando ? `Esperamos vocês ${quando}. ` : "") +
         (d.nomes.length > 1 ? `Confirmamos ${d.nomes.length} pessoas: ${d.nomes.join(", ")}. ` : `Presença de ${d.nomes[0]} confirmada. `) +
         (meus.length ? `Na ceia, vocês levam: ${meus.join(", ")}.` : "Ainda não escolheram prato. Dá para voltar e escolher quando quiser.");
-      $("#linkAgenda").hidden = false;
+      desenharAgenda(d.dias);
     } else {
       $("#obrigadoTitulo").textContent = "Que pena!";
       $("#obrigadoTexto").textContent = "Vamos sentir sua falta. Se mudar de ideia, é só responder de novo com o mesmo nome.";
-      $("#linkAgenda").hidden = true;
+      desenharAgenda("");
     }
     $("#confirmar").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   $("#editar").addEventListener("click", () => { $("#obrigado").hidden = true; $("#form").hidden = false; atualizarDonos(); });
 
-  // link de agenda
-  const ev = window.NATAL_CONFIG.evento;
-  $("#linkAgenda").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    "&text=" + encodeURIComponent(ev.titulo) + "&dates=" + ev.inicio + "/" + ev.fim +
-    "&ctz=America/Sao_Paulo&location=" + encodeURIComponent(ev.local);
+  // ---------------- Agenda (muda conforme os dias escolhidos) ----------------
+  function linkAgenda(ev) {
+    const cfg = window.NATAL_CONFIG;
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(ev.titulo) + "&dates=" + ev.inicio + "/" + ev.fim +
+      "&ctz=America/Sao_Paulo&location=" + encodeURIComponent(cfg.local);
+  }
+  function desenharAgenda(dias) {
+    const box = $("#agenda"); box.innerHTML = "";
+    const ev = window.NATAL_CONFIG.eventos;
+    const lista = dias === "Só no jantar do dia 24" ? [["Salvar o jantar na agenda", ev.jantar]]
+      : dias === "Só no almoço do dia 25" ? [["Salvar o almoço na agenda", ev.almoco]]
+      : dias === "Nos dois" ? [["Salvar o jantar do dia 24", ev.jantar], ["Salvar o almoço do dia 25", ev.almoco]]
+      : [];
+    lista.forEach(([texto, e]) => {
+      const a = document.createElement("a");
+      a.className = "botao-linha"; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = texto; a.href = linkAgenda(e);
+      box.append(a);
+    });
+    box.hidden = !lista.length;
+  }
 
   // ---------------- Lembrar resposta anterior ----------------
   let lembrado = null;
