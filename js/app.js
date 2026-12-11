@@ -39,6 +39,7 @@
   function nomes() { return [...lista.querySelectorAll("input")].map((i) => i.value.trim()).filter(Boolean); }
 
   // ---------------- Vai / não vai ----------------
+  function diasValor() { const r = document.querySelector('input[name="dias"]:checked'); return r ? r.value : ""; }
   function vaiValor() { const r = document.querySelector('input[name="vai"]:checked'); return r ? r.value : ""; }
   document.querySelectorAll('input[name="vai"]').forEach((r) => r.addEventListener("change", () => {
     $("#blocoSim").hidden = vaiValor() !== "sim";
@@ -175,10 +176,13 @@
     if (!responsavel) { resp.focus(); return mostrarAviso("Escreva o seu nome."); }
     if (!vai) return mostrarAviso("Conta pra gente: você vai?");
     const listaNomes = nomes();
+    const dias = diasValor();
+    if (vai === "sim" && !dias) return mostrarAviso("Conta pra gente: você vai no jantar do dia 24, no almoço do dia 25 ou nos dois?");
     if (vai === "sim" && !listaNomes.length) return mostrarAviso("Coloque o nome de pelo menos uma pessoa que vai.");
     const dados = {
       responsavel,
       vai: vai === "sim",
+      dias: vai === "sim" ? dias : "",
       nomes: vai === "sim" ? listaNomes : [],
       pratos: vai === "sim" ? [...estado.selecionados] : [],
       sugestoes: vai === "sim" ? estado.sugestoes : [],
@@ -196,7 +200,7 @@
         } else mostrarAviso(r.erro || "Não deu para enviar. Tente de novo.");
         return;
       }
-      try { localStorage.setItem(LEMBRAR, JSON.stringify({ responsavel, vai, nomes: listaNomes, mensagem: dados.mensagem })); } catch (err) { /* ignora */ }
+      try { localStorage.setItem(LEMBRAR, JSON.stringify({ responsavel, vai, dias: dados.dias, nomes: listaNomes, mensagem: dados.mensagem })); } catch (err) { /* ignora */ }
       mostrarObrigado(dados);
     } catch (err) {
       mostrarAviso("Não deu para enviar agora. Verifique a internet e tente de novo.");
@@ -210,7 +214,9 @@
     const meus = estado.pratos.filter((p) => normalizar(p.escolhidoPor) === normalizar(d.responsavel)).map((p) => p.nome);
     if (d.vai) {
       $("#obrigadoTitulo").textContent = "Oba, te esperamos!";
+      const quando = { "Só no jantar do dia 24": "no jantar do dia 24", "Só no almoço do dia 25": "no almoço do dia 25", "Nos dois": "no jantar do dia 24 e no almoço do dia 25" }[d.dias];
       $("#obrigadoTexto").textContent =
+        (quando ? `Esperamos vocês ${quando}. ` : "") +
         (d.nomes.length > 1 ? `Confirmamos ${d.nomes.length} pessoas: ${d.nomes.join(", ")}. ` : `Presença de ${d.nomes[0]} confirmada. `) +
         (meus.length ? `Na ceia, vocês levam: ${meus.join(", ")}.` : "Ainda não escolheram prato. Dá para voltar e escolher quando quiser.");
       $("#linkAgenda").hidden = false;
@@ -236,6 +242,8 @@
     resp.value = lembrado.responsavel;
     const r = document.querySelector(`input[name="vai"][value="${lembrado.vai}"]`);
     if (r) { r.checked = true; $("#blocoSim").hidden = lembrado.vai !== "sim"; }
+    const rd = lembrado.dias && [...document.querySelectorAll('input[name="dias"]')].find((x) => x.value === lembrado.dias);
+    if (rd) rd.checked = true;
     (lembrado.nomes && lembrado.nomes.length ? lembrado.nomes : [lembrado.responsavel]).forEach((n) => addNome(n));
     estado.primeiroNomeEditado = true;
     $("#mensagem").value = lembrado.mensagem || "";

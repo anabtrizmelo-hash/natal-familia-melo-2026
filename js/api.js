@@ -88,7 +88,7 @@
         });
         novos.forEach((s) => db.pratos.push({ categoria: s.categoria, nome: s.nome.trim(), escolhidoPor: d.responsavel.trim(), sugerido: true }));
         db.convidados = db.convidados.filter((c) => normalizar(c.responsavel) !== quem);
-        db.convidados.push({ responsavel: d.responsavel, vai: d.vai, nomes: d.nomes, mensagem: d.mensagem });
+        db.convidados.push({ responsavel: d.responsavel, vai: d.vai, dias: d.dias, nomes: d.nomes, mensagem: d.mensagem });
         salvarDemo(db);
         return publico(db);
       },

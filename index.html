@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natal da Família Melo · 2026</title>
   <meta name="claude:search" content="Convite online de Natal de uma família, com listras de bengala doce vermelhas e creme, moldura em arco e letras cursivas. O convidado confirma presença, lista quem vai e escolhe pratos da ceia por categoria. Parecido com um convite de festa de fim de ano ou site de RSVP.">
-  <meta name="description" content="Convite para o Natal da Família Melo: 24 de dezembro, às 20h, na casa da Tia Mércia.">
+  <meta name="description" content="Convite para o Natal da Família Melo: jantar no dia 24 e almoço no dia 25 de dezembro, na casa da Tia Mércia.">
   <meta name="theme-color" content="#f5ece0">
   <meta property="og:title" content="Natal da Família Melo · 2026">
-  <meta property="og:description" content="24 de dezembro, 20h, na casa da Tia Mércia. Confirme sua presença e escolha o seu prato!">
+  <meta property="og:description" content="Jantar no dia 24 e almoço no dia 25 de dezembro, na casa da Tia Mércia. Confirme sua presença e escolha o seu prato!">
   <meta property="og:image" content="assets/img/adesivos/laco.webp">
   <link rel="icon" href="assets/img/adesivos/bola.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pinyon-script-latin-400-normal.woff2" crossorigin>
@@ -30,8 +30,7 @@
       <p class="script titulo-script">Natal</p>
       <h1 class="caixa-alta familia">Família Melo</h1>
       <div class="data">
-        <p>24 de dezembro</p>
-        <p>às 20h</p>
+        <p>24 e 25 de dezembro</p>
         <p class="data-local">Casa da Tia Mércia</p>
       </div>
       <p class="convite-texto">Vamos celebrar em família<br>esta data especial?</p>
@@ -45,7 +44,7 @@
   <main>
     <!-- Como vai ser -->
     <section id="como" class="secao">
-      <p class="sobretitulo">Vem aí uma noite de</p>
+      <p class="sobretitulo">Vem aí dois dias de</p>
       <h2 class="titulo-italico">família unida, comida boa<br>e alegria</h2>
       <div class="cartoes">
         <a class="cartao" href="#confirmar">
@@ -105,6 +104,15 @@
             </fieldset>
 
             <div id="blocoSim" hidden>
+              <fieldset class="campo">
+                <legend class="rotulo">Quando você vai?</legend>
+                <div class="opcoes-vai">
+                  <label class="pilula"><input type="radio" name="dias" value="Só no jantar do dia 24"><span>Só no jantar do dia 24</span></label>
+                  <label class="pilula"><input type="radio" name="dias" value="Só no almoço do dia 25"><span>Só no almoço do dia 25</span></label>
+                  <label class="pilula"><input type="radio" name="dias" value="Nos dois"><span>Nos dois</span></label>
+                </div>
+              </fieldset>
+
               <fieldset class="campo">
                 <legend class="rotulo">Quem vai? <small>inclua você</small></legend>
                 <ul id="listaNomes" class="lista-nomes"></ul>

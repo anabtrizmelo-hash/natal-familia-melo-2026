@@ -15,7 +15,7 @@ const ABA_PRATOS = "Pratos";
 const ABA_GINCANAS = "Gincanas";
 const CATEGORIAS = ["Entrada", "Principal", "Sobremesa"];
 
-const CAB_CONVIDADOS = ["Atualizado em", "Responsável", "Vai?", "Quantidade", "Nomes", "Pratos que vai levar", "Recado"];
+const CAB_CONVIDADOS = ["Atualizado em", "Responsável", "Vai?", "Quantidade", "Nomes", "Pratos que vai levar", "Recado", "Quais dias"];
 const CAB_PRATOS = ["Categoria", "Prato", "Escolhido por", "Escolhido em", "Sugerido por convidado?"];
 const CAB_GINCANAS = ["Gincana", "Descrição", "Quando"];
 
@@ -88,6 +88,8 @@ function confirmar(d) {
   const vai = d.vai === true;
   const nomes = vai ? (d.nomes || []).map((n) => limpar(n, 60)).filter(String) : [];
   const mensagem = limpar(d.mensagem, 300);
+  const DIAS = ["Só no jantar do dia 24", "Só no almoço do dia 25", "Nos dois"];
+  const dias = vai && DIAS.indexOf(d.dias) >= 0 ? d.dias : "";
 
   const ss = planilha();
   const aba = ss.getSheetByName(ABA_PRATOS);
@@ -137,7 +139,8 @@ function confirmar(d) {
   // guarda a resposta (atualiza se a pessoa já tinha respondido)
   const meusPratos = lerPratos(aba).filter((p) => normalizar(p.escolhidoPor) === eu).map((p) => p.nome);
   const conv = ss.getSheetByName(ABA_CONVIDADOS);
-  const linha = [agora, nome, vai ? "Sim" : "Não", nomes.length, nomes.join(", "), meusPratos.join(", "), mensagem];
+  const linha = [agora, nome, vai ? "Sim" : "Não", nomes.length, nomes.join(", "), meusPratos.join(", "), mensagem, dias];
+  if (!conv.getRange(1, 8).getValue()) conv.getRange(1, 8).setValue("Quais dias").setFontWeight("bold").setBackground("#f6efe0");
   const valores = conv.getLastRow() > 1 ? conv.getRange(2, 2, conv.getLastRow() - 1, 1).getValues() : [];
   const idx = valores.findIndex((v) => normalizar(v[0]) === eu);
   if (idx >= 0) conv.getRange(idx + 2, 1, 1, linha.length).setValues([linha]);
