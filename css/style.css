@@ -84,9 +84,9 @@ h1, h2, h3, p { margin: 0; }
 
 /* faixa diagonal de bengala doce */
 .faixa {
-  height: 22px;
+  height: 34px;
   border-top: 1px solid var(--vinho); border-bottom: 1px solid var(--vinho);
-  background: repeating-linear-gradient(-45deg, var(--vermelho) 0 12px, var(--creme) 12px 24px);
+  background: repeating-linear-gradient(-45deg, var(--vermelho) 0 20px, var(--creme) 20px 40px);
 }
 
 /* ============ Seções ============ */
@@ -103,8 +103,11 @@ h1, h2, h3, p { margin: 0; }
 .janela { margin: 0 auto; width: min(100%, 320px); border: 1.5px solid var(--vermelho); border-radius: 160px 160px 6px 6px; padding: 8px; }
 .janela img { border-radius: 152px 152px 2px 2px; }
 .frase-script { font-size: clamp(2.6rem, 11vw, 3.4rem); margin-top: 26px; }
-.botao.botao-novena { margin-top: 26px; letter-spacing: .06em; font-size: .76rem; padding-inline: 1.4em; max-width: 100%; }
+.botao.botao-novena { margin-top: 26px; letter-spacing: .06em; font-size: .76rem; padding-inline: 1.4em; max-width: 100%; line-height: 1.35; }
 .frase { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.25rem; margin-top: 4px; color: var(--vinho); }
+.versiculo { max-width: 520px; margin: 30px auto 0; padding: 0; display: grid; justify-items: center; gap: 12px; }
+.versiculo .frase { font-size: clamp(1.3rem, 5vw, 1.55rem); line-height: 1.4; margin-top: 0; }
+.versiculo .referencia { font-style: normal; font-size: 1rem; }
 
 /* ============ Botões ============ */
 .botao {
@@ -125,10 +128,10 @@ h1, h2, h3, p { margin: 0; }
 
 /* ============ Formulário ============ */
 .moldura {
-  max-width: 680px; margin: 34px auto 0; padding: 9px; border-radius: 30px;
-  background: repeating-linear-gradient(-45deg, var(--vermelho) 0 10px, var(--creme-claro) 10px 20px);
+  max-width: 680px; margin: 34px auto 0; padding: 13px; border-radius: 32px;
+  background: repeating-linear-gradient(-45deg, var(--vermelho) 0 16px, var(--creme-claro) 16px 32px);
 }
-.moldura-dentro { background: var(--creme-claro); border-radius: 22px; padding: clamp(26px, 6vw, 48px) clamp(18px, 6vw, 46px); text-align: left; }
+.moldura-dentro { background: var(--creme-claro); border-radius: 20px; padding: clamp(26px, 6vw, 48px) clamp(18px, 6vw, 46px); text-align: left; }
 form { display: grid; gap: 24px; }
 #blocoSim { display: grid; gap: 24px; }
 .campo { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
