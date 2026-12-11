@@ -228,6 +228,14 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--ve
 .gastos-data { border-top: 1px solid var(--vermelho); border-bottom: 1px solid var(--vermelho); padding: 12px 6px; font-style: italic; color: var(--vermelho); }
 .gastos-data strong { color: var(--vermelho); font-style: normal; }
 
+/* ============ Vídeo ============ */
+#video .titulo-secao { font-size: clamp(3rem, 13vw, 4.4rem); margin-bottom: 10px; }
+.janela-video { display: grid; place-items: center; margin-top: 30px; width: min(100%, 220px); aspect-ratio: 1 / 1.1; background: var(--creme-claro); text-decoration: none; }
+.janela-video img { width: 62%; border-radius: 0; transition: transform .2s; }
+.janela-video:hover img { transform: scale(1.05); }
+#video .frase { margin-top: 26px; }
+.botao-video { margin-top: 24px; }
+
 /* ============ Playlist ============ */
 .icone-secao { width: 72px; margin: 0 auto 14px; }
 .spotify { max-width: 520px; margin: 30px auto 22px; border-radius: 14px; overflow: hidden; }
