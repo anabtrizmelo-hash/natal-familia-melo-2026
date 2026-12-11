@@ -195,6 +195,12 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--ve
 
 .gif-brincadeiras { width: min(100%, 320px); height: auto; margin: 28px auto 0; border-radius: 14px; }
 
+/* ============ Gastos ============ */
+.gastos-texto { max-width: 520px; margin: 26px auto 28px; display: grid; gap: 14px; font-family: var(--serif); font-size: 1.2rem; line-height: 1.45; }
+.gastos-texto strong { font-weight: 600; color: var(--vinho); }
+.gastos-data { border-top: 1px solid var(--vermelho); border-bottom: 1px solid var(--vermelho); padding: 12px 6px; font-style: italic; color: var(--vermelho); }
+.gastos-data strong { color: var(--vermelho); font-style: normal; }
+
 /* ============ Playlist ============ */
 .icone-secao { width: 72px; margin: 0 auto 14px; }
 .spotify { max-width: 520px; margin: 30px auto 22px; border-radius: 14px; overflow: hidden; }
