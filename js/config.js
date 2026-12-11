@@ -10,4 +10,13 @@ window.NATAL_CONFIG = {
     fim: "20261225T020000",
     local: "Casa da Tia Mércia",
   },
+  // Brincadeiras mostradas no site. Se a aba "Gincanas" da planilha tiver
+  // linhas preenchidas, o site usa a planilha no lugar desta lista.
+  brincadeiras: [
+    { quando: "24 de dezembro", nome: "Amigo da onça", descricao: "Cada um leva um presente para trocarmos de forma aleatória. As regras, quem é de casa já sabe…" },
+    { quando: "24 de dezembro", nome: "Karaokê", descricao: "O Gustavo vai tentar levar o karaokê." },
+    { quando: "25 de dezembro", nome: "Amigo chocolate", descricao: "Cada participante leva uma barra de chocolate e R$ 2." },
+    { quando: "25 de dezembro", nome: "Bingo", descricao: "Cada família leva uma prenda simbólica para participar." },
+    { quando: "25 de dezembro", nome: "Imagem e Ação dos Campeões", descricao: "" },
+  ],
 };

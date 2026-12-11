@@ -144,16 +144,23 @@
 
   // ---------------- Gincanas ----------------
   function desenharGincanas(lista) {
-    if (!lista || !lista.length) return;
+    if (!lista || !lista.length) lista = window.NATAL_CONFIG.brincadeiras || [];
+    if (!lista.length) return;
     const ul = $("#listaGincanas"); ul.innerHTML = "";
+    let diaAtual = null;
     lista.forEach((g) => {
+      const dia = (g.quando || "").trim();
+      if (dia && dia !== diaAtual) {
+        const d = document.createElement("li"); d.className = "dia"; d.textContent = dia; ul.append(d);
+        diaAtual = dia;
+      }
       const li = document.createElement("li");
       const s = document.createElement("strong"); s.textContent = g.nome; li.append(s);
-      if (g.quando) { const q = document.createElement("span"); q.className = "quando-g"; q.textContent = g.quando; li.append(q); }
       if (g.descricao) { const p = document.createElement("p"); p.textContent = g.descricao; li.append(p); }
       ul.append(li);
     });
   }
+  desenharGincanas([]);
 
   // ---------------- Aviso ----------------
   function mostrarAviso(t, ok) { const a = $("#aviso"); a.textContent = t; a.className = "aviso" + (ok ? " ok" : ""); a.hidden = false; }

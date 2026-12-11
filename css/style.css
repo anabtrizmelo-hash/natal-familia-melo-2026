@@ -185,6 +185,9 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--ve
 .lista-gincanas li { padding: 18px 0; border-bottom: 1px solid var(--linha); }
 .lista-gincanas li:first-child { border-top: 1px solid var(--linha); }
 .lista-gincanas strong { display: block; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.3rem; color: var(--vinho); }
+.lista-gincanas .dia { border: 0 !important; padding: 26px 0 6px; font-family: var(--sans); font-weight: 600; text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; color: var(--vermelho); }
+.lista-gincanas .dia:first-child { padding-top: 0; }
+.lista-gincanas .dia + li { border-top: 1px solid var(--linha); }
 .lista-gincanas .quando-g { font-family: var(--sans); text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; color: var(--vermelho); }
 .lista-gincanas p { font-family: var(--serif); font-size: 1.15rem; margin-top: 4px; }
 .lista-gincanas .em-breve { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--vermelho); }
