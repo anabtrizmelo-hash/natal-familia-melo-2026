@@ -100,6 +100,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   width: 88%;
 }
 .data-local { font-size: 1em; }
+.data-local::before { content: "•"; display: block; font-size: .5em; line-height: 1; margin: 8px 0 8px; }
 .convite-texto { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.4; color: var(--vermelho); }
 .local { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin-top: 12px; color: var(--vinho); }
 .arco .botao { margin-top: 22px; }
